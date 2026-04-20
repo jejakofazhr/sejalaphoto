@@ -12,8 +12,8 @@
   --color-brand-warning: #eab308;
   --color-brand-danger: #dc2626;
 
-  --font-heading: var(--font-playfair);
-  --font-body: var(--font-inter);
+  --font-heading: "SF Pro Display", system-ui, sans-serif;
+  --font-body: "SF Pro Text", system-ui, sans-serif;
 }
 
 *,
