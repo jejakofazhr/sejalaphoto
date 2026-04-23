@@ -22,26 +22,30 @@ export function useNavbar() {
     const sectionIds = ['layanan', 'paket', 'portofolio', 'booking'];
     const observers: IntersectionObserver[] = [];
 
-    sectionIds.forEach((id) => {
+    for (const id of sectionIds) {
       const element = document.getElementById(id);
-      if (!element) return;
+      if (!element) continue;
 
       const observer = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
+          for (const entry of entries) {
             if (entry.isIntersecting) {
               setActiveSection(id);
             }
-          });
+          }
         },
         { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' }
       );
 
       observer.observe(element);
       observers.push(observer);
-    });
+    }
 
-    return () => observers.forEach((obs) => obs.disconnect());
+    return () => {
+      for (const obs of observers) {
+        obs.disconnect();
+      }
+    };
   }, []);
 
   const toggleMobileMenu = useCallback(() => {

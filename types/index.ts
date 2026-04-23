@@ -1,9 +1,11 @@
 // ==========================================
 // Service Types
 // ==========================================
+import type { LucideIcon } from 'lucide-react';
+
 export interface Service {
   id: string;
-  icon: string;
+  icon: LucideIcon;
   title: string;
   description: string;
 }

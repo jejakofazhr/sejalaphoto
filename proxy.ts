@@ -21,9 +21,9 @@ export async function proxy(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           // Cookies are set on the response below
-          cookiesToSet.forEach(({ name, value, options }) => {
+          for (const { name, value } of cookiesToSet) {
             request.cookies.set(name, value);
-          });
+          }
         },
       },
     }
@@ -52,9 +52,9 @@ export async function proxy(request: NextRequest) {
 
   // Copy updated cookies to response
   const updatedCookies = request.cookies.getAll();
-  updatedCookies.forEach((cookie) => {
+  for (const cookie of updatedCookies) {
     response.cookies.set(cookie.name, cookie.value);
-  });
+  }
 
   return response;
 }

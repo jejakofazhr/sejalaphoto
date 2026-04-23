@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
-import { LayoutDashboard, Image, LogOut } from 'lucide-react';
+import { LayoutDashboard, Image, Package, LogOut } from 'lucide-react';
 
 const navItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/packages', label: 'Paket', icon: Package },
   { href: '/admin/portfolio', label: 'Portofolio', icon: Image },
 ];
 
@@ -51,6 +52,7 @@ export default function AdminNavbar() {
             })}
 
             <button
+              type="button"
               onClick={handleLogout}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-brand-danger hover:bg-red-50 transition-colors ml-2 cursor-pointer"
             >

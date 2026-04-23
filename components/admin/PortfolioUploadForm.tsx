@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Upload, Loader2, X } from 'lucide-react';
+import Image from 'next/image';
 
 interface Props {
   isUploading: boolean;
@@ -99,7 +100,7 @@ export default function PortfolioUploadForm({
               onChange={(e) => setClientName(e.target.value)}
               required
               placeholder="Nama klien"
-              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30"
+              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30"
             />
           </div>
           <div>
@@ -112,7 +113,7 @@ export default function PortfolioUploadForm({
               onChange={(e) => setInstitution(e.target.value)}
               required
               placeholder="Nama institusi"
-              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30"
+              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30"
             />
           </div>
         </div>
@@ -126,7 +127,7 @@ export default function PortfolioUploadForm({
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               required
-              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 appearance-none cursor-pointer"
+              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 appearance-none cursor-pointer"
             >
               <option value="">Pilih kategori</option>
               <option value="wisuda">Wisuda</option>
@@ -140,10 +141,13 @@ export default function PortfolioUploadForm({
             </label>
             {preview ? (
               <div className="relative inline-block">
-                <img
+                <Image
                   src={preview}
                   alt="Preview"
+                  width={64}
+                  height={40}
                   className="h-10 w-16 object-cover rounded-lg"
+                  unoptimized
                 />
                 <button
                   type="button"
@@ -180,7 +184,7 @@ export default function PortfolioUploadForm({
             required
             rows={2}
             placeholder="Deskripsi singkat tentang sesi foto"
-            className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 resize-none"
+            className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 resize-none"
           />
         </div>
 
@@ -198,7 +202,7 @@ export default function PortfolioUploadForm({
           {isUploading ? (
             <>
               <Loader2 size={16} className="animate-spin" />
-              Uploading...
+              Uploading…
             </>
           ) : (
             <>

@@ -22,7 +22,7 @@ export default function Navbar() {
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition duration-300 ${
         isScrolled
           ? 'bg-brand-white/90 backdrop-blur-md shadow-lg'
           : 'bg-transparent'
@@ -44,10 +44,10 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 text-sm font-medium transition duration-200 ${
                   activeSection === link.href.slice(1)
-                    ? 'text-brand-blue bg-brand-blue/10'
-                    : 'text-brand-dark hover:text-brand-blue hover:bg-brand-blue/5'
+                    ? 'text-brand-blue'
+                    : 'text-brand-dark hover:text-brand-blue'
                 }`}
               >
                 {link.label}
@@ -57,6 +57,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
+            type="button"
             id="mobile-menu-toggle"
             onClick={toggleMobileMenu}
             className="md:hidden p-2 rounded-lg text-brand-dark hover:bg-brand-blue/10 transition-colors"
@@ -69,7 +70,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`md:hidden overflow-hidden transition duration-300 ease-in-out ${
           isMobileMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -79,10 +80,10 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={closeMobileMenu}
-              className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+              className={`block px-4 py-3 text-sm font-medium transition-colors ${
                 activeSection === link.href.slice(1)
-                  ? 'text-brand-blue bg-brand-blue/10'
-                  : 'text-brand-dark hover:text-brand-blue hover:bg-brand-blue/5'
+                  ? 'text-brand-blue'
+                  : 'text-brand-dark hover:text-brand-blue'
               }`}
             >
               {link.label}

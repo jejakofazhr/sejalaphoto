@@ -44,9 +44,6 @@ export default function BookingSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-blue/10 text-brand-blue text-sm font-medium mb-4">
-            Booking
-          </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mb-4">
             Booking Sesi Foto
           </h2>
@@ -75,6 +72,7 @@ export default function BookingSection() {
                 Kami akan menghubungi kamu via WhatsApp dalam 1×24 jam. 🎉
               </p>
               <button
+                type="button"
                 onClick={resetForm}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-blue text-white font-semibold text-sm hover:bg-brand-blue-dark transition-colors cursor-pointer"
               >
@@ -106,9 +104,8 @@ export default function BookingSection() {
                     value={formData.nama}
                     onChange={(e) => updateField('nama', e.target.value)}
                     placeholder="Masukkan nama lengkap"
-                    className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all ${
-                      errors.nama ? 'border-brand-danger' : 'border-gray-200'
-                    }`}
+                    className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition ${errors.nama ? 'border-brand-danger' : 'border-gray-200'
+                      }`}
                   />
                   {errors.nama && (
                     <p className="text-brand-danger text-xs mt-1.5">
@@ -132,11 +129,10 @@ export default function BookingSection() {
                       value={formData.whatsapp}
                       onChange={(e) => updateField('whatsapp', e.target.value)}
                       placeholder="08xxxxxxxxxx"
-                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all ${
-                        errors.whatsapp
+                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition ${errors.whatsapp
                           ? 'border-brand-danger'
                           : 'border-gray-200'
-                      }`}
+                        }`}
                     />
                     {errors.whatsapp && (
                       <p className="text-brand-danger text-xs mt-1.5">
@@ -158,11 +154,10 @@ export default function BookingSection() {
                       value={formData.email}
                       onChange={(e) => updateField('email', e.target.value)}
                       placeholder="email@contoh.com"
-                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all ${
-                        errors.email
+                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition ${errors.email
                           ? 'border-brand-danger'
                           : 'border-gray-200'
-                      }`}
+                        }`}
                     />
                     {errors.email && (
                       <p className="text-brand-danger text-xs mt-1.5">
@@ -185,11 +180,10 @@ export default function BookingSection() {
                       id="booking-layanan"
                       value={formData.layanan}
                       onChange={(e) => updateField('layanan', e.target.value)}
-                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all appearance-none cursor-pointer ${
-                        errors.layanan
+                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition appearance-none cursor-pointer ${errors.layanan
                           ? 'border-brand-danger'
                           : 'border-gray-200'
-                      }`}
+                        }`}
                     >
                       <option value="">Pilih layanan</option>
                       {layananOptions.map((opt) => (
@@ -217,11 +211,10 @@ export default function BookingSection() {
                       value={formData.paket}
                       onChange={(e) => updateField('paket', e.target.value)}
                       disabled={availablePackages.length === 0 && !formData.paket}
-                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all appearance-none cursor-pointer disabled:opacity-50 ${
-                        errors.paket
+                      className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition appearance-none cursor-pointer disabled:opacity-50 ${errors.paket
                           ? 'border-brand-danger'
                           : 'border-gray-200'
-                      }`}
+                        }`}
                     >
                       <option value="">
                         {availablePackages.length === 0
@@ -263,11 +256,10 @@ export default function BookingSection() {
                     onChange={(e) =>
                       updateField('tanggal_sesi', e.target.value)
                     }
-                    className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all ${
-                      errors.tanggal_sesi
+                    className={`w-full px-4 py-3 rounded-xl border bg-brand-white text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition ${errors.tanggal_sesi
                         ? 'border-brand-danger'
                         : 'border-gray-200'
-                    }`}
+                      }`}
                   />
                   {errors.tanggal_sesi && (
                     <p className="text-brand-danger text-xs mt-1.5">
@@ -288,23 +280,24 @@ export default function BookingSection() {
                     id="booking-keterangan"
                     value={formData.keterangan}
                     onChange={(e) => updateField('keterangan', e.target.value)}
-                    placeholder="Lokasi, tema, atau permintaan khusus..."
+                    placeholder="Lokasi, tema, atau permintaan khusus…"
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-brand-white text-brand-dark placeholder:text-brand-muted/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition resize-none"
                   />
                 </div>
 
                 {/* Submit Button */}
                 <button
+                  type="button"
                   id="booking-submit"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-full bg-brand-blue text-white font-semibold text-base hover:bg-brand-blue-dark transition-all duration-300 shadow-lg shadow-brand-blue/25 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-4 rounded-full bg-brand-blue text-white font-semibold text-base hover:bg-brand-blue-dark transition duration-300 shadow-lg shadow-brand-blue/25 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
                       <Loader2 size={18} className="animate-spin" />
-                      Mengirim...
+                      Mengirim…
                     </>
                   ) : (
                     <>

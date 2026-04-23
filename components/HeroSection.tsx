@@ -60,14 +60,14 @@ export default function HeroSection() {
           <a
             href="#portofolio"
             id="cta-portfolio"
-            className="group px-8 py-4 rounded-full border-2 border-brand-blue text-brand-blue font-semibold text-sm sm:text-base hover:bg-brand-blue hover:text-white transition-all duration-300"
+            className="group px-8 py-4 rounded-full border-2 border-brand-blue text-brand-blue font-semibold text-sm sm:text-base hover:bg-brand-blue hover:text-white transition duration-300"
           >
             Lihat Portofolio
           </a>
           <a
             href="#booking"
             id="cta-booking"
-            className="group flex items-center gap-2 px-8 py-4 rounded-full bg-brand-blue text-white font-semibold text-sm sm:text-base hover:bg-brand-blue-dark transition-all duration-300 shadow-lg shadow-brand-blue/25 hover:shadow-xl hover:shadow-brand-blue/30"
+            className="group flex items-center gap-2 px-8 py-4 rounded-full bg-brand-blue text-white font-semibold text-sm sm:text-base hover:bg-brand-blue-dark transition duration-300 shadow-lg shadow-brand-blue/25 hover:shadow-xl hover:shadow-brand-blue/30"
           >
             Booking Sekarang
             <ArrowRight

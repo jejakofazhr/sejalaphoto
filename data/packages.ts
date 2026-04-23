@@ -136,8 +136,6 @@ export const packages: Package[] = [
 export const layananOptions = [
   'Wisuda',
   'Prewedding',
-  'Ulang Tahun',
-  'Keluarga',
   'Produk',
   'Event',
 ];

@@ -28,33 +28,28 @@ export default function ServicesSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-blue/10 text-brand-blue text-sm font-medium mb-4">
-            Layanan Kami
-          </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mb-4">
-            Apa yang Kami Tawarkan
+            Layanan Kami
           </h2>
-          <p className="text-brand-muted text-lg max-w-2xl mx-auto">
-            Berbagai layanan fotografi profesional untuk setiap momen berharga
-            Anda
-          </p>
         </motion.div>
 
-        {/* Services Grid */}
+        {/* Services - Carousel on mobile, Grid on desktop */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:pb-0"
         >
           {services.map((service) => (
             <motion.div
               key={service.id}
               variants={cardVariants}
-              className="group relative bg-brand-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-b-4 border-transparent hover:border-brand-blue cursor-default"
+              className="w-[75vw] shrink-0 snap-start sm:w-auto sm:shrink group relative bg-brand-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 hover:-translate-y-1 border-b-4 border-transparent hover:border-brand-blue cursor-default"
             >
-              <div className="text-4xl mb-5">{service.icon}</div>
+              <div className="mb-5">
+                <service.icon size={36} className="text-brand-blue" />
+              </div>
               <h3 className="font-heading text-xl font-bold text-brand-dark mb-3 group-hover:text-brand-blue transition-colors">
                 {service.title}
               </h3>

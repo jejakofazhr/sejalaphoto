@@ -16,7 +16,7 @@ const statusFilters: { key: BookingStatus | 'all'; label: string }[] = [
 
 const statusTransitions: Record<BookingStatus, BookingStatus[]> = {
   pending: ['confirmed', 'cancelled'],
-  confirmed: ['done', 'cancelled'],
+  confirmed: ['done'],
   done: [],
   cancelled: [],
 };
@@ -79,6 +79,7 @@ export default function BookingTable() {
       <div className="flex flex-wrap gap-2 mb-6">
         {statusFilters.map((filter) => (
           <button
+            type="button"
             key={filter.key}
             onClick={() => setStatusFilter(filter.key)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
@@ -92,8 +93,80 @@ export default function BookingTable() {
         ))}
       </div>
 
-      {/* Table */}
-      <div className="bg-brand-white rounded-xl shadow-sm overflow-hidden">
+      {/* Mobile Card Layout (Hidden on Desktop) */}
+      <div className="grid grid-cols-1 gap-4 md:hidden">
+        {bookings.length === 0 ? (
+          <div className="text-center py-12 bg-brand-white rounded-xl shadow-sm border border-gray-100">
+            <p className="text-brand-muted text-sm">Belum ada booking.</p>
+          </div>
+        ) : (
+          bookings.map((booking) => (
+            <div key={booking.id} className="bg-brand-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+              <div className="flex justify-between items-start gap-4 border-b border-gray-50 pb-3">
+                <div>
+                  <div className="font-bold text-brand-dark text-lg">{booking.nama}</div>
+                  <div className="text-xs text-brand-muted mt-0.5">Masuk: {formatDateTime(booking.created_at)}</div>
+                </div>
+                <div className="shrink-0">
+                  <BookingStatusBadge status={booking.status} />
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-sm">
+                <div>
+                  <span className="text-xs text-brand-muted block mb-1">Layanan</span>
+                  <span className="font-medium text-brand-dark">{booking.layanan}</span>
+                </div>
+                <div>
+                  <span className="text-xs text-brand-muted block mb-1">Paket</span>
+                  <span className="font-medium text-brand-dark">{booking.paket}</span>
+                </div>
+                <div>
+                  <span className="text-xs text-brand-muted block mb-1">Tgl Sesi</span>
+                  <span className="font-medium text-brand-dark">{formatDate(booking.tanggal_sesi)}</span>
+                </div>
+                <div>
+                  <span className="text-xs text-brand-muted block mb-1">WhatsApp</span>
+                  <a
+                    href={`https://wa.me/${formatWhatsApp(booking.whatsapp)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-brand-blue hover:underline font-medium"
+                  >
+                    {booking.whatsapp}
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </div>
+
+              {statusTransitions[booking.status].length > 0 && (
+                <div className="pt-3 border-t border-gray-50 flex items-center justify-between">
+                  <span className="text-sm font-medium text-brand-dark">Ubah Status:</span>
+                  <select
+                    value=""
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        updateStatus(booking.id, e.target.value as BookingStatus);
+                      }
+                    }}
+                    className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-gray-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue"
+                  >
+                    <option value="">Pilih status...</option>
+                    {statusTransitions[booking.status].map((s) => (
+                      <option key={s} value={s}>
+                        → {s.charAt(0).toUpperCase() + s.slice(1)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop Table Layout (Hidden on Mobile) */}
+      <div className="hidden md:block bg-brand-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -178,7 +251,7 @@ export default function BookingTable() {
                               );
                             }
                           }}
-                          className="px-2 py-1 text-xs border border-gray-200 rounded-lg bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                          className="px-2 py-1 text-xs border border-gray-200 rounded-lg bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus:ring-brand-blue"
                         >
                           <option value="">Ubah</option>
                           {statusTransitions[booking.status].map((s) => (

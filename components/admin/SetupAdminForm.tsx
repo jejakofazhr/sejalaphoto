@@ -315,7 +315,7 @@ export default function SetupAdminForm() {
             {isLoading ? (
               <>
                 <Loader2 size={18} className="animate-spin" style={{ animation: 'spin 1s linear infinite' }} />
-                Membuat akun...
+                Membuat akun…
               </>
             ) : (
               <>

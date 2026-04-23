@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
       <span className="absolute inset-0 rounded-full bg-[#25D366] animate-pulse-ring" />
 
       {/* Button */}
-      <div className="relative w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:scale-110 transition-all duration-300">
+      <div className="relative w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:scale-110 transition-transform duration-300">
         <MessageCircle size={26} className="text-white" fill="white" />
       </div>
 

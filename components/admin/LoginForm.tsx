@@ -49,7 +49,7 @@ export default function LoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@sejalaphoto.com"
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-brand-bg/30 text-brand-dark placeholder:text-brand-muted/50 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-brand-bg/30 text-brand-dark placeholder:text-brand-muted/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition"
             />
           </div>
 
@@ -67,7 +67,7 @@ export default function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-brand-bg/30 text-brand-dark placeholder:text-brand-muted/50 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 transition-all"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-brand-bg/30 text-brand-dark placeholder:text-brand-muted/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-brand-blue/30 transition"
             />
           </div>
 
@@ -80,12 +80,12 @@ export default function LoginForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 rounded-full bg-brand-blue text-white font-semibold text-sm hover:bg-brand-blue-dark transition-all duration-300 shadow-lg shadow-brand-blue/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3.5 rounded-full bg-brand-blue text-white font-semibold text-sm hover:bg-brand-blue-dark transition duration-300 shadow-lg shadow-brand-blue/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
                 <Loader2 size={18} className="animate-spin" />
-                Masuk...
+                Masuk…
               </>
             ) : (
               <>
